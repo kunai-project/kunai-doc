@@ -10,12 +10,14 @@ Some of the configuration options can be set directly from CLI.
 Usage: kunai [OPTIONS] [COMMAND]
 
 Commands:
-  install  Install Kunai on the system
-  run      Run kunai with custom options
-  replay   Replay logs into detection / filtering engine (useful to test rules and IoC based detection)
-  config   Dump a default configuration
-  logs     Easy way to show Kunai logs. This will work only with a configuration file and with an output file being configured
-  help     Print this message or the help of the given subcommand(s)
+  install    Install Kunai on the system
+  uninstall  Uninstall Kunai from the system Note: Default behaviour only removes the binary and service. Logs and configuration files are preserved
+  run        Run kunai with custom options
+  replay     Replay logs into detection / filtering engine (useful to test rules and IoC based detection). Rule actions are not executed
+  test       Test kunai detection rules
+  config     Dump a default configuration
+  logs       Easy way to show Kunai logs. This will work only with a configuration file and with an output file being configured
+  help       Print this message or the help of the given subcommand(s)
 
 Options:
   -d, --debug       Enable debugging
