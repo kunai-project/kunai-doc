@@ -114,8 +114,14 @@ If you have made the experiment, you may have noted that when the rule matches t
       "pid": 1368247,
       "tgid": 1368247,
       "guuid": "2d83bc47-d838-0300-a6a2-85b0b7e01400",
-      "uid": 1000,
-      "gid": 1000,
+      "creds": {
+        "effective": {
+          "uid": 1000,
+          "user": "user",
+          "gid": 1000,
+          "group": "user"
+        }
+      },
       "namespaces": {
         "mnt": 4026531841
       },
@@ -126,8 +132,14 @@ If you have made the experiment, you may have noted that when the rule matches t
       "pid": 302186,
       "tgid": 302186,
       "guuid": "1ce53685-7339-0000-a6a2-85b06a9c0400",
-      "uid": 1000,
-      "gid": 1000,
+      "creds": {
+        "effective": {
+          "uid": 1000,
+          "user": "user",
+          "gid": 1000,
+          "group": "user"
+        }
+      },
       "namespaces": {
         "mnt": 4026531841
       },
