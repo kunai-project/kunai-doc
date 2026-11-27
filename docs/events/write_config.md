@@ -9,7 +9,7 @@ This file is generated whenever a file located in `/etc` is being **written**.
 ```json
 {
   "data": {
-    "ancestors": "/usr/lib/systemd/systemd|/usr/bin/login|/usr/bin/zsh|/usr/bin/bash|/usr/bin/xinit|/usr/bin/i3|/usr/bin/bash|/usr/bin/urxvt|/usr/bin/zsh|/usr/bin/bash|/usr/bin/sudo|/usr/bin/sudo",
+    "ancestors": ["/usr/lib/systemd/systemd", "/usr/bin/login", "/usr/bin/zsh", "/usr/bin/bash", "/usr/bin/xinit", "/usr/bin/i3", "/usr/bin/bash", "/usr/bin/urxvt", "/usr/bin/zsh", "/usr/bin/bash", "/usr/bin/sudo", "/usr/bin/sudo"],
     "command_line": "tee /etc/kunai_test.conf",
     "exe": {
       "path": "/usr/bin/tee"
@@ -50,7 +50,7 @@ This event specifically monitors writes to files in the `/etc` directory, which 
 
 #### `.data.ancestors`
 
-- A pipe-separated list of the executable paths of the process ancestors that wrote to the configuration file.
+- A list of the executable paths of the ancestors of the process that wrote to the configuration file, from the oldest to the direct parent. The first item is `?` when the ancestry is incomplete, or `(truncated)` when it is too long.
 
 #### `.data.command_line`
 

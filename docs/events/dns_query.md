@@ -27,7 +27,7 @@ Below is a sample JSON payload for a `dns_query`:
 ```json
 {
   "data": {
-    "ancestors": "/usr/lib/systemd/systemd",
+    "ancestors": ["/usr/lib/systemd/systemd"],
     "command_line": "/usr/lib/systemd/systemd-resolved",
     "exe": {
       "path": "/usr/lib/systemd/systemd-resolved"
@@ -90,7 +90,7 @@ The `query_type` field indicates the type of DNS record being queried (e.g., A, 
 
 #### `.data.ancestors`
 
-- The process ancestry chain, showing the parent-child relationship of processes leading to the DNS query.
+- A list of the executable paths of the ancestors of the process that made the DNS query, from the oldest to the direct parent. The first item is `?` when the ancestry is incomplete, or `(truncated)` when it is too long.
 
 #### `.data.command_line`
 

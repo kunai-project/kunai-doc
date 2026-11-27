@@ -9,7 +9,7 @@ Event generated when a file gets unlinked.
 ```json
 {
   "data": {
-    "ancestors": "/usr/lib/systemd/systemd|/usr/bin/udevadm",
+    "ancestors": ["/usr/lib/systemd/systemd", "/usr/bin/udevadm"],
     "command_line": "/usr/lib/systemd/systemd-udevd",
     "exe": {
       "path": "/usr/bin/udevadm"
@@ -51,7 +51,7 @@ This event represents the `unlink` system call, which removes a file from the fi
 
 #### `.data.ancestors`
 
-- A pipe-separated list of the executable paths of the process ancestors that unlinked the file.
+- A list of the executable paths of the ancestors of the process that unlinked the file, from the oldest to the direct parent. The first item is `?` when the ancestry is incomplete, or `(truncated)` when it is too long.
 
 #### `.data.command_line`
 

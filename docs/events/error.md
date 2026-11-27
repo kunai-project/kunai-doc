@@ -13,7 +13,7 @@ Below is a sample JSON payload for an error event:
 ```json
 {
   "data": {
-    "ancestors": "/usr/lib/systemd/systemd|/usr/bin/login|/usr/bin/zsh|/usr/bin/bash|/usr/bin/xinit|/usr/bin/i3|/usr/bin/bash|/usr/bin/urxvt|/usr/bin/zsh|/usr/bin/bash|/usr/bin/timeout",
+    "ancestors": ["/usr/lib/systemd/systemd", "/usr/bin/login", "/usr/bin/zsh", "/usr/bin/bash", "/usr/bin/xinit", "/usr/bin/i3", "/usr/bin/bash", "/usr/bin/urxvt", "/usr/bin/zsh", "/usr/bin/bash", "/usr/bin/timeout"],
     "command_line": "bash -ec \"trash=/tmp/trash; mkdir -p $trash; while [ true ]; do t=$(mktemp -d -p $trash); for i in {0..100000}; do echo \\\"AHHHH\\\" > $t/test$i.txt; done && rm -rf $t; done\"",
     "exe": {
       "path": "/usr/bin/bash"

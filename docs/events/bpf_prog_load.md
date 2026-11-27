@@ -13,7 +13,7 @@ Some fields might set to `null`, this is when the information is not available f
 ```json
 {
   "data": {
-    "ancestors": "/usr/lib/systemd/systemd|/usr/bin/containerd|/usr/bin/containerd-shim-runc-v2|/usr/bin/containerd-shim-runc-v2",
+    "ancestors": ["/usr/lib/systemd/systemd", "/usr/bin/containerd", "/usr/bin/containerd-shim-runc-v2", "/usr/bin/containerd-shim-runc-v2"],
     "command_line": "runc --root /var/run/docker/runtime-runc/moby --log /run/containerd/io.containerd.runtime.v2.task/moby/b4e6e9a21224d48cd456e7937ae346fd307c32c33cc1ead9e50c20f84dc77684/log.json --log-format json --systemd-cgroup create --bundle /run/containerd/io.containerd.runtime.v2.task/moby/b4e6e9a21224d48cd456e7937ae346fd307c32c33cc1ead9e50c20f84dc77684 --pid-file /run/containerd/io.containerd.runtime.v2.task/moby/b4e6e9a21224d48cd456e7937ae346fd307c32c33cc1ead9e50c20f84dc77684/init.pid --console-socket /tmp/pty2110970",
     "exe": {
       "path": "/usr/bin/runc"
@@ -67,7 +67,7 @@ The `bpf_prog_load` event is crucial for:
 
 #### `.data.ancestors`
 
-- A pipe-separated list of the executable paths of the process ancestors that loaded the BPF program.
+- A list of the executable paths of the ancestors of the process that loaded the BPF program, from the oldest to the direct parent. The first item is `?` when the ancestry is incomplete, or `(truncated)` when it is too long.
 
 #### `.data.command_line`
 

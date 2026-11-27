@@ -13,7 +13,7 @@ Below is a sample JSON payload for an `execve_script` event:
 ```json
 {
   "data": {
-    "ancestors": "/usr/lib/systemd/systemd|/usr/bin/login|/usr/bin/zsh|/usr/bin/bash|/usr/bin/xinit|/usr/bin/i3|/usr/bin/bash|/usr/bin/urxvt|/usr/bin/zsh|/usr/bin/bash",
+    "ancestors": ["/usr/lib/systemd/systemd", "/usr/bin/login", "/usr/bin/zsh", "/usr/bin/bash", "/usr/bin/xinit", "/usr/bin/i3", "/usr/bin/bash", "/usr/bin/urxvt", "/usr/bin/zsh", "/usr/bin/bash"],
     "parent_command_line": "/bin/bash generate-activity.sh",
     "parent_exe": "/usr/bin/bash",
     "command_line": "/bin/bash /tmp/tmp.KsA9Ym95fq_kunai_test.sh",
@@ -68,7 +68,7 @@ The `execve_script` event is significant for several reasons:
 
 #### `.data.ancestors`
 
-- A pipe-separated list of the executable paths of the process ancestors.
+- A list of the executable paths of the process ancestors, from the oldest to the direct parent. The first item is `?` when the ancestry is incomplete, or `(truncated)` when it is too long.
 
 #### `.data.parent_command_line`
 

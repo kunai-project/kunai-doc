@@ -18,7 +18,7 @@ If you decide to enable these events (disabled by default), please be aware that
 ```json
 {
   "data": {
-    "ancestors": "/usr/lib/systemd/systemd|/usr/bin/login|/usr/bin/zsh|/usr/bin/bash|/usr/bin/xinit|/usr/bin/i3|/usr/bin/bash|/usr/bin/urxvt|/usr/bin/zsh|/usr/bin/bash",
+    "ancestors": ["/usr/lib/systemd/systemd", "/usr/bin/login", "/usr/bin/zsh", "/usr/bin/bash", "/usr/bin/xinit", "/usr/bin/i3", "/usr/bin/bash", "/usr/bin/urxvt", "/usr/bin/zsh", "/usr/bin/bash"],
     "command_line": "sudo docker run -it --rm -h ubuntu-kunai-test ubuntu:latest ls -hail",
     "exe": {
       "path": "/usr/bin/sudo"
@@ -55,7 +55,7 @@ The `read` event is crucial for:
 
 #### `.data.ancestors`
 
-- A pipe-separated list of the executable paths of the process ancestors that read the file.
+- A list of the executable paths of the ancestors of the process that read the file, from the oldest to the direct parent. The first item is `?` when the ancestry is incomplete, or `(truncated)` when it is too long.
 
 #### `.data.command_line`
 

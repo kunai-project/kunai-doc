@@ -9,7 +9,7 @@ This kind of event is generated when memory protection is turned to **executable
 ```json
 {
   "data": {
-    "ancestors": "/usr/lib/systemd/systemd|/usr/bin/login|/usr/bin/zsh|/usr/bin/bash|/usr/bin/xinit|/usr/bin/i3|/usr/bin/bash|/usr/bin/urxvt|/usr/bin/zsh|/usr/bin/bash",
+    "ancestors": ["/usr/lib/systemd/systemd", "/usr/bin/login", "/usr/bin/zsh", "/usr/bin/bash", "/usr/bin/xinit", "/usr/bin/i3", "/usr/bin/bash", "/usr/bin/urxvt", "/usr/bin/zsh", "/usr/bin/bash"],
     "command_line": "/tmp/tmp.UjIedg3IHI_kunai_test.c.out",
     "exe": {
       "path": "/tmp/tmp.UjIedg3IHI_kunai_test.c.out"
@@ -50,7 +50,7 @@ This event is particularly important for security monitoring as making memory ex
 
 #### `.data.ancestors`
 
-- A pipe-separated list of the executable paths of the process ancestors that changed memory protection.
+- A list of the executable paths of the ancestors of the process that changed memory protection, from the oldest to the direct parent. The first item is `?` when the ancestry is incomplete, or `(truncated)` when it is too long.
 
 #### `.data.command_line`
 

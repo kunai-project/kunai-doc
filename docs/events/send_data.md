@@ -18,7 +18,7 @@ This event can be used to spot executables sending data over the network while t
 ```json
 {
   "data": {
-    "ancestors": "/usr/lib/systemd/systemd|/usr/bin/login|/usr/bin/zsh|/usr/bin/bash|/usr/bin/xinit|/usr/bin/i3|/usr/bin/bash|/usr/bin/urxvt|/usr/bin/zsh|/usr/bin/bash",
+    "ancestors": ["/usr/lib/systemd/systemd", "/usr/bin/login", "/usr/bin/zsh", "/usr/bin/bash", "/usr/bin/xinit", "/usr/bin/i3", "/usr/bin/bash", "/usr/bin/urxvt", "/usr/bin/zsh", "/usr/bin/bash"],
     "command_line": "curl https://why.kunai.rocks",
     "exe": {
       "path": "/usr/bin/curl"
@@ -73,7 +73,7 @@ The `send_data` event is crucial for:
 
 #### `.data.ancestors`
 
-- A pipe-separated list of the executable paths of the process ancestors that sent the data.
+- A list of the executable paths of the ancestors of the process that sent the data, from the oldest to the direct parent. The first item is `?` when the ancestry is incomplete, or `(truncated)` when it is too long.
 
 #### `.data.command_line`
 

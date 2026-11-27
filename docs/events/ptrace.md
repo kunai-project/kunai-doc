@@ -9,7 +9,7 @@ Event generated when a [`ptrace`](https://www.man7.org/linux/man-pages/man2/ptra
 ```json
 {
   "data": {
-    "ancestors": "/usr/lib/systemd/systemd|/usr/bin/login|/usr/bin/zsh|/usr/bin/bash|/usr/bin/xinit|/usr/bin/i3|/usr/bin/bash|/usr/bin/urxvt|/usr/bin/zsh|/usr/bin/bash",
+    "ancestors": ["/usr/lib/systemd/systemd", "/usr/bin/login", "/usr/bin/zsh", "/usr/bin/bash", "/usr/bin/xinit", "/usr/bin/i3", "/usr/bin/bash", "/usr/bin/urxvt", "/usr/bin/zsh", "/usr/bin/bash"],
     "command_line": "gdb -p 935306",
     "exe": {
       "path": "/usr/bin/gdb"
@@ -72,7 +72,7 @@ The `ptrace` syscall is commonly used by debuggers like gdb, but can also be use
 
 #### `.data.ancestors`
 
-- A pipe-separated list of the executable paths of the process ancestors that called ptrace.
+- A list of the executable paths of the ancestors of the process that called ptrace, from the oldest to the direct parent. The first item is `?` when the ancestry is incomplete, or `(truncated)` when it is too long.
 
 #### `.data.command_line`
 

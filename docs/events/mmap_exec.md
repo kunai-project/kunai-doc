@@ -13,7 +13,7 @@ This will event will **catch only** shared-objects loaded with the common loadin
 ```json
 {
   "data": {
-    "ancestors": "/usr/lib/systemd/systemd|/usr/bin/login|/usr/bin/zsh|/usr/bin/bash|/usr/bin/xinit|/usr/bin/i3|/usr/bin/bash|/usr/bin/urxvt|/usr/bin/zsh|/usr/bin/bash",
+    "ancestors": ["/usr/lib/systemd/systemd", "/usr/bin/login", "/usr/bin/zsh", "/usr/bin/bash", "/usr/bin/xinit", "/usr/bin/i3", "/usr/bin/bash", "/usr/bin/urxvt", "/usr/bin/zsh", "/usr/bin/bash"],
     "command_line": "curl https://why.kunai.rocks",
     "exe": {
       "path": "/usr/bin/curl"
@@ -60,7 +60,7 @@ The `mmap_exec` event is crucial for:
 
 #### `.data.ancestors`
 
-- A pipe-separated list of the executable paths of the process ancestors.
+- A list of the executable paths of the process ancestors, from the oldest to the direct parent. The first item is `?` when the ancestry is incomplete, or `(truncated)` when it is too long.
 
 #### `.data.command_line`
 

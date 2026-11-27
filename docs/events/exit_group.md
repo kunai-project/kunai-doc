@@ -9,7 +9,7 @@ Event generated when a thread-group (process and all its threads) exits.
 ```json
 {
   "data": {
-    "ancestors": "/usr/lib/systemd/systemd|/usr/bin/login|/usr/bin/zsh|/usr/bin/bash|/usr/bin/xinit|/usr/bin/i3|/usr/bin/bash|/usr/bin/urxvt|/usr/bin/zsh|/usr/bin/zsh|/usr/bin/zsh|/usr/bin/zsh",
+    "ancestors": ["/usr/lib/systemd/systemd", "/usr/bin/login", "/usr/bin/zsh", "/usr/bin/bash", "/usr/bin/xinit", "/usr/bin/i3", "/usr/bin/bash", "/usr/bin/urxvt", "/usr/bin/zsh", "/usr/bin/zsh", "/usr/bin/zsh", "/usr/bin/zsh"],
     "command_line": "tail -n1",
     "exe": {
       "path": "/usr/bin/tail"
@@ -50,7 +50,7 @@ This event differs from the `exit` event in that it represents the termination o
 
 #### `.data.ancestors`
 
-- A pipe-separated list of the executable paths of the process ancestors that exited.
+- A list of the executable paths of the ancestors of the process that exited, from the oldest to the direct parent. The first item is `?` when the ancestry is incomplete, or `(truncated)` when it is too long.
 
 #### `.data.command_line`
 

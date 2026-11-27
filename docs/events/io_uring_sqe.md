@@ -9,7 +9,7 @@ Below is a sample JSON payload for an `io_uring_sqe`:
 ```json
 {
   "data": {
-    "ancestors": "/usr/lib/systemd/systemd|/usr/bin/login|/usr/bin/zsh|/usr/bin/bash|/usr/bin/xinit|/usr/bin/i3|/usr/bin/bash|/usr/bin/urxvt|/usr/bin/zsh",
+    "ancestors": ["/usr/lib/systemd/systemd", "/usr/bin/login", "/usr/bin/zsh", "/usr/bin/bash", "/usr/bin/xinit", "/usr/bin/i3", "/usr/bin/bash", "/usr/bin/urxvt", "/usr/bin/zsh"],
     "command_line": "./io_uring /tmp/out.txt",
     "exe": {
       "path": "/bogus/path/io_uring"
@@ -43,7 +43,7 @@ The `io_uring_sqe` event highlights:
 
 ### Key Fields Explained
 #### `.data.ancestors`
-- The process ancestry, showing the sequence of parent processes leading to the current process.
+- A list of the executable paths of the process ancestors, from the oldest to the direct parent. The first item is `?` when the ancestry is incomplete, or `(truncated)` when it is too long.
 #### `.data.command_line`
 - The command line used to invoke the executable.
 #### `.data.exe.path`

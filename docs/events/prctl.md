@@ -15,7 +15,7 @@ A `prctl` event is generated when a process makes a call to the [`prctl`](https:
 ```json
 {
   "data": {
-    "ancestors": "/usr/lib/systemd/systemd|/usr/bin/login|/usr/bin/zsh|/usr/bin/bash|/usr/bin/xinit|/usr/bin/i3|/usr/bin/bash|/usr/bin/urxvt|/usr/bin/zsh|/usr/bin/bash",
+    "ancestors": ["/usr/lib/systemd/systemd", "/usr/bin/login", "/usr/bin/zsh", "/usr/bin/bash", "/usr/bin/xinit", "/usr/bin/i3", "/usr/bin/bash", "/usr/bin/urxvt", "/usr/bin/zsh", "/usr/bin/bash"],
     "command_line": "sudo rm /etc/kunai_test.conf",
     "exe": {
       "path": "/usr/bin/sudo"
@@ -61,7 +61,7 @@ The `prctl` syscall can be used for various operations including setting process
 
 #### `.data.ancestors`
 
-- A pipe-separated list of the executable paths of the process ancestors that called prctl.
+- A list of the executable paths of the ancestors of the process that called prctl, from the oldest to the direct parent. The first item is `?` when the ancestry is incomplete, or `(truncated)` when it is too long.
 
 #### `.data.command_line`
 

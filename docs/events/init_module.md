@@ -15,7 +15,7 @@ Until we find a solution to that issue, we propose to detect suspicious modules 
 ```json
 {
   "data": {
-    "ancestors": "/usr/lib/systemd/systemd|/usr/bin/login|/usr/bin/zsh|/usr/bin/bash|/usr/bin/xinit|/usr/bin/i3|/usr/bin/bash|/usr/bin/urxvt|/usr/bin/zsh|/usr/bin/bash|/usr/bin/sudo|/usr/bin/sudo",
+    "ancestors": ["/usr/lib/systemd/systemd", "/usr/bin/login", "/usr/bin/zsh", "/usr/bin/bash", "/usr/bin/xinit", "/usr/bin/i3", "/usr/bin/bash", "/usr/bin/urxvt", "/usr/bin/zsh", "/usr/bin/bash", "/usr/bin/sudo", "/usr/bin/sudo"],
     "command_line": "modprobe nbd max_part=42",
     "exe": {
       "path": "/usr/bin/kmod"
@@ -55,7 +55,7 @@ The `init_module` event is crucial for:
 
 #### `.data.ancestors`
 
-- A pipe-separated list of the executable paths of the process ancestors that loaded the kernel module.
+- A list of the executable paths of the ancestors of the process that loaded the kernel module, from the oldest to the direct parent. The first item is `?` when the ancestry is incomplete, or `(truncated)` when it is too long.
 
 #### `.data.command_line`
 

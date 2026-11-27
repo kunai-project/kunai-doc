@@ -169,7 +169,7 @@ name: base.temporary.execution
 type: dependency
 matches:
   $tmp_exe: .data.exe.path ~= '^/tmp/'
-  $tmp_ancestor: .data.ancestors ~= '\|/tmp/'
+  $tmp_ancestor: .data.ancestors ~= '^/tmp/'
   $tmp_shm_exe: .data.exe.path ~= '^/dev/shm/'
   $tmp_run_exe: .data.exe.path ~= '^/run/'
 condition: any of $tmp
@@ -249,7 +249,7 @@ matches:
   $local_match: .data.exe.path == "/usr/bin/curl"
   
   # Additional context
-  $context: .data.ancestors ~= '|/tmp/'
+  $context: .data.ancestors ~= '^/tmp/'
   
 condition: $dependency and ($local_match or $context)
 ```

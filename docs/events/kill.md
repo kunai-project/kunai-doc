@@ -9,7 +9,7 @@ This event is generated when `kill` signal is sent to a foreign process. You can
 ```json
 {
   "data": {
-    "ancestors": "/usr/lib/systemd/systemd",
+    "ancestors": ["/usr/lib/systemd/systemd"],
     "command_line": "/usr/lib/systemd/systemd-udevd",
     "exe": {
       "path": "/usr/bin/udevadm"
@@ -68,7 +68,7 @@ This event specifically tracks signals sent to **foreign processes** (other proc
 
 #### `.data.ancestors`
 
-- A pipe-separated list of the executable paths of the process ancestors that sent the signal.
+- A list of the executable paths of the ancestors of the process that sent the signal, from the oldest to the direct parent. The first item is `?` when the ancestry is incomplete, or `(truncated)` when it is too long.
 
 #### `.data.command_line`
 

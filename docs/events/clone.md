@@ -15,7 +15,7 @@ A task is being cloned/forked. This means that a new task will be created on the
 ```json
 {
   "data": {
-    "ancestors": "/usr/lib/systemd/systemd|/usr/bin/udevadm",
+    "ancestors": ["/usr/lib/systemd/systemd", "/usr/bin/udevadm"],
     "command_line": "/usr/lib/systemd/systemd-udevd",
     "exe": {
       "path": "/usr/bin/udevadm"
@@ -52,7 +52,7 @@ The `clone` event is crucial for:
 
 #### `.data.ancestors`
 
-- A pipe-separated list of the executable paths of the process ancestors that performed the clone operation.
+- A list of the executable paths of the ancestors of the process that performed the clone operation, from the oldest to the direct parent. The first item is `?` when the ancestry is incomplete, or `(truncated)` when it is too long.
 
 #### `.data.command_line`
 

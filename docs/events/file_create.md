@@ -9,7 +9,7 @@ This event is generated when a new file is being created at `.data.path`.
 ```json
 {
   "data": {
-    "ancestors": "/usr/lib/systemd/systemd|/usr/bin/login|/usr/bin/zsh|/usr/bin/bash|/usr/bin/xinit|/usr/bin/i3|/usr/bin/bash|/usr/bin/urxvt|/usr/bin/zsh|/usr/bin/bash",
+    "ancestors": ["/usr/lib/systemd/systemd", "/usr/bin/login", "/usr/bin/zsh", "/usr/bin/bash", "/usr/bin/xinit", "/usr/bin/i3", "/usr/bin/bash", "/usr/bin/urxvt", "/usr/bin/zsh", "/usr/bin/bash"],
     "command_line": "mktemp --suffix _kunai_test.sh",
     "exe": {
       "path": "/usr/bin/mktemp"
@@ -50,7 +50,7 @@ This event captures the exact moment when a file is created, before any content 
 
 #### `.data.ancestors`
 
-- A pipe-separated list of the executable paths of the process ancestors that created the file.
+- A list of the executable paths of the ancestors of the process that created the file, from the oldest to the direct parent. The first item is `?` when the ancestry is incomplete, or `(truncated)` when it is too long.
 
 #### `.data.command_line`
 

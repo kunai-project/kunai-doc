@@ -13,7 +13,7 @@ Below is a sample JSON payload for an `execve` event:
 ```json
 {
   "data": {
-    "ancestors": "/usr/lib/systemd/systemd|/usr/bin/login|/usr/bin/zsh|/usr/bin/bash|/usr/bin/xinit|/usr/bin/i3|/usr/bin/bash|/usr/bin/urxvt|/usr/bin/zsh|/usr/bin/bash|/usr/bin/timeout|/usr/bin/bash",
+    "ancestors": ["/usr/lib/systemd/systemd", "/usr/bin/login", "/usr/bin/zsh", "/usr/bin/bash", "/usr/bin/xinit", "/usr/bin/i3", "/usr/bin/bash", "/usr/bin/urxvt", "/usr/bin/zsh", "/usr/bin/bash", "/usr/bin/timeout", "/usr/bin/bash"],
     "parent_command_line": "bash -ec \"trash=/tmp/trash; mkdir -p $trash; while [ true ]; do t=$(mktemp -d -p $trash); for i in {0..100000}; do echo \\\"AHHHH\\\" > $t/test$i.txt; done && rm -rf $t; done\"",
     "parent_exe": "/usr/bin/bash",
     "command_line": "mktemp -d -p /tmp/trash",
@@ -58,7 +58,7 @@ The `execve` event is significant for several reasons:
 
 #### `.data.ancestors`
 
-- A pipe-separated list of the executable paths of the process ancestors.
+- A list of the executable paths of the process ancestors, from the oldest to the direct parent. The first item is `?` when the ancestry is incomplete, or `(truncated)` when it is too long.
 
 #### `.data.parent_command_line`
 

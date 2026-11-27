@@ -76,7 +76,7 @@ If you have made the experiment, you may have noted that when the rule matches t
 ```json
 {
   "data": {
-    "ancestors": "/usr/lib/systemd/systemd|/usr/bin/login|/usr/bin/zsh|/usr/bin/bash|/usr/bin/xinit|/usr/bin/i3|/usr/bin/bash|/usr/bin/urxvt|/usr/bin/zsh",
+    "ancestors": ["/usr/lib/systemd/systemd", "/usr/bin/login", "/usr/bin/zsh", "/usr/bin/bash", "/usr/bin/xinit", "/usr/bin/i3", "/usr/bin/bash", "/usr/bin/urxvt", "/usr/bin/zsh"],
     "parent_exe": "/usr/bin/zsh",
     "command_line": "/tmp/kworker",
     "exe": {
@@ -258,7 +258,7 @@ name: dep.run.tmpfs
 # rule type to make the rule a dependency
 type: dependency
 matches:
-    $a: .data.ancestors ~= '\|(/tmp/|/dev/shm/|/run/|/var/(run|lock)/)\|?'
+    $a: .data.ancestors ~= '^(/tmp/|/dev/shm/|/run/|/var/(run|lock)/)'
     $p: .data.exe.path ~= '^(/tmp/|/dev/shm/|/run/|/var/(run|lock)/)'
 # $a is the slowest so run last
 condition: $p or $a

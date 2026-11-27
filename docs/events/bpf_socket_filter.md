@@ -9,7 +9,7 @@ A socket filter attachment has been made (for instance via [getsockopt](https://
 ```json
 {
   "data": {
-    "ancestors": "/usr/lib/systemd/systemd|/usr/bin/login|/usr/bin/zsh|/usr/bin/bash|/usr/bin/xinit|/usr/bin/i3|/usr/bin/bash|/usr/bin/urxvt|/usr/bin/zsh|/usr/bin/bash|/usr/bin/sudo|/usr/bin/sudo|/usr/bin/timeout",
+    "ancestors": ["/usr/lib/systemd/systemd", "/usr/bin/login", "/usr/bin/zsh", "/usr/bin/bash", "/usr/bin/xinit", "/usr/bin/i3", "/usr/bin/bash", "/usr/bin/urxvt", "/usr/bin/zsh", "/usr/bin/bash", "/usr/bin/sudo", "/usr/bin/sudo", "/usr/bin/timeout"],
     "command_line": "tcpdump tcp port 42",
     "exe": {
       "path": "/usr/bin/tcpdump"
@@ -69,7 +69,7 @@ The `filter` field contains cryptographic hashes of the BPF socket filter progra
 
 #### `.data.ancestors`
 
-- A pipe-separated list of the executable paths of the process ancestors that attached the socket filter.
+- A list of the executable paths of the ancestors of the process that attached the socket filter, from the oldest to the direct parent. The first item is `?` when the ancestry is incomplete, or `(truncated)` when it is too long.
 
 #### `.data.command_line`
 

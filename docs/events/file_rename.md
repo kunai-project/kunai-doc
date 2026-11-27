@@ -9,7 +9,7 @@ This event gets generated whenever a file is being renamed.
 ```json
 {
   "data": {
-    "ancestors": "/usr/lib/systemd/systemd|/usr/bin/udevadm",
+    "ancestors": ["/usr/lib/systemd/systemd", "/usr/bin/udevadm"],
     "command_line": "/usr/lib/systemd/systemd-udevd",
     "exe": {
       "path": "/usr/bin/udevadm"
@@ -51,7 +51,7 @@ This event captures both file renames and moves (which are essentially renames t
 
 #### `.data.ancestors`
 
-- A pipe-separated list of the executable paths of the process ancestors that renamed the file.
+- A list of the executable paths of the ancestors of the process that renamed the file, from the oldest to the direct parent. The first item is `?` when the ancestry is incomplete, or `(truncated)` when it is too long.
 
 #### `.data.command_line`
 
