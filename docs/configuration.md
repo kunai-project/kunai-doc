@@ -29,7 +29,9 @@ Using `config --dump` option gives you a view on the default configuration of th
 ## Configuration File
 
 ```yaml
-# UUID identifying the host. This is auto-generated and should not be changed.
+# UUID identifying the host. When generated (e.g. by `kunai config --dump`), it is derived
+# from the KUNAI_HOST_UUID_SEED environment variable if set (useful in containers), else
+# from /etc/machine-id, else from /proc/sys/kernel/random/boot_id, else it is random.
 host_uuid: c030b40d-0eab-417b-b33a-22d952357984
 
 # This is the maximum number of events that can be stored in the buffer used by the eBPF probes.
