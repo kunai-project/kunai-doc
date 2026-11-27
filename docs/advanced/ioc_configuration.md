@@ -20,7 +20,19 @@ If one wants to log some other events to bring **contextual information** to the
 
 ## How does it work ?
 
-Every **Kunai** event will see some of its fields systematically checked against **IoCs**. Basically, **any field** containing one of the following data types is checked against the **IoC** database loaded in memory:
+Every **Kunai** event will see some of its fields systematically checked against the **IoC** database loaded in memory. The checked fields depend on the event:
+
+- the executable path (`.data.exe.path`) of every event, except `connect`, `file_scan`, `start` and `event_loss`
+- `execve` / `execve_script`: `.data.parent_exe`, plus the path and hashes of the executable and interpreter
+- `mmap_exec`: path and hashes of the mapped file
+- `bpf_prog_load` / `bpf_socket_filter`: hashes of the BPF program
+- `read`, `read_config`, `write`, `write_config`, `write_close`, `file_create`, `file_unlink`: `.data.path`
+- `file_rename`: `.data.old` and `.data.new`
+- `connect` / `send_data`: destination IP and hostname
+- `dns_query`: queried domain, response records, DNS server IP
+- `file_scan`: path and hashes of the scanned file
+
+These fields hold the following data types:
 
 | Kunai data types | cover IoC type |
 |:------------:|:----------------:|
