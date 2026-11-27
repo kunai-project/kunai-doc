@@ -82,10 +82,10 @@ Where:
 | OPERATOR | Description | Value Type | Example |
 |----------|-------------|------------|---------|
 | `==` \| `is` | Equality check | Any | `.data.exe.path == "/usr/bin/bash"` |
-| `>` | Greater than | Number | `.data.size > 1000` |
+| `>` | Greater than | Number | `.data.data_size > 1000` |
 | `>=` | Greater than or equal | Number | `.info.task.pid >= 1000` |
 | `<` | Less than | Number | `.data.error_code < 10` |
-| `<=` | Less than or equal | Number | `.data.size <= 5000` |
+| `<=` | Less than or equal | Number | `.data.data_size <= 5000` |
 | `&=` | Bitwise AND | Number | `.info.task.flags &= 0x200000` |
 | `~=` | Regex match | String | `.data.exe.path ~= '^/usr/bin/'` |
 
