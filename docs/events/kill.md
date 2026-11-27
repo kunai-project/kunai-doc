@@ -25,8 +25,14 @@ This event is generated when `kill` signal is sent to a foreign process. You can
         "pid": 403012,
         "tgid": 403012,
         "guuid": "db78e70f-6960-0000-cf99-449444260600",
-        "uid": 0,
-        "gid": 0,
+        "creds": {
+          "effective": {
+            "uid": 0,
+            "user": "root",
+            "gid": 0,
+            "group": "root"
+          }
+        },
         "namespaces": {
           "mnt": 4026532328
         },
@@ -96,4 +102,4 @@ This event specifically tracks signals sent to **foreign processes** (other proc
 
 #### `.data.target.task`
 
-- Detailed task information about the target process including name, PID, TGID, GUUID, user/group IDs, namespaces, and flags.
+- Detailed task information about the target process including name, PID, TGID, GUUID, effective credentials, namespaces, and flags. It has the same format as `.info.task` (see [generalities](generalities)).

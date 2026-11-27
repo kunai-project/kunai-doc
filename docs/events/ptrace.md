@@ -25,8 +25,14 @@ Event generated when a [`ptrace`](https://www.man7.org/linux/man-pages/man2/ptra
         "pid": 935306,
         "tgid": 935306,
         "guuid": "8c91a438-a93f-0200-2f3d-83cf8a450e00",
-        "uid": 1000,
-        "gid": 1000,
+        "creds": {
+          "effective": {
+            "uid": 1000,
+            "user": "user",
+            "gid": 1000,
+            "group": "user"
+          }
+        },
         "namespaces": {
           "mnt": 4026531841
         },
@@ -100,4 +106,4 @@ The `ptrace` syscall is commonly used by debuggers like gdb, but can also be use
 
 #### `.data.target.task`
 
-- Detailed task information about the target process including name, PID, TGID, GUUID, user/group IDs, namespaces, and flags.
+- Detailed task information about the target process including name, PID, TGID, GUUID, effective credentials, namespaces, and flags. It has the same format as `.info.task` (see [generalities](generalities)).

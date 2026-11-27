@@ -70,10 +70,12 @@ In the Linux kernel, there is no notion of **process** or **thread**, everything
           // Absent when equal to the host identity or unknown.
         }
       },
-      // Information about Linux namespaces
+      // Information about Linux namespaces, ids are null when unknown
       "namespaces": {
         // mnt namespace id
-        "mnt": 4026531841
+        "mnt": 4026531841,
+        // user namespace id
+        "user": 4026531837
       },
       // task_struct flags https://elixir.bootlin.com/linux/v6.6.5/source/include/linux/sched.h#L767
       // combination of process flags https://elixir.bootlin.com/linux/v6.6.5/source/include/linux/sched.h#L1726
@@ -97,7 +99,8 @@ In the Linux kernel, there is no notion of **process** or **thread**, everything
         }
       },
       "namespaces": {
-        "mnt": 4026531841
+        "mnt": 4026531841,
+        "user": 4026531837
       },
       "flags": "0x400000",
       "zombie": false
