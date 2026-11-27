@@ -4,8 +4,7 @@ sidebar_position: 1000
 
 # Compatibility
 
-Kunai has been built to be compatible with all the **Linux LTS** kernels(from **5.4** to **6.6** at the time of writing). Compatibility is tested in our **CI/CD** pipeline at every modification to guarantee stability. 
-
+Kunai has been built to be compatible with **Linux LTS** kernels. To guarantee stability, our **CI/CD** pipeline tests every modification on the **5.4**, **5.10**, **5.15**, **6.1** and **6.6** LTS kernels, on both **x86_64** and **aarch64**. 
 Even with this rigorous testing it is possible that the program crashes before it can even start monitoring. If that happens to you **do not panic**, it does not mean the tool is bad, it just means your kernel is not supported yet, for a reason **we need to understand**. Having a single binary fitting to several kernels is great for deployment however this has a cost: the programs needs to be aware of some of the changes made between the kernel versions.
 
 :::tip multi kernel support

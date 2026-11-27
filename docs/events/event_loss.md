@@ -4,7 +4,7 @@ sidebar_position: 1100
 
 # Event Loss
 
-This event is generated when **Kunai** detects that some events are lost between the kernel and Kunai userland. It reflects a scenario where the event monitor cannot keep up with the kernel's pace. Such occurrences are inevitable when Kunai is configured to log very frequent events, such as file system activities (`read`, `write`, `file_created`, `file_unlink`, etc.). While these events are valuable for detailed analysis, the high frequency may lead to unavoidable losses.
+This event is generated when **Kunai** detects that some events are lost between the kernel and Kunai userland. It reflects a scenario where the event monitor cannot keep up with the kernel's pace. Such occurrences are inevitable when Kunai is configured to log very frequent events, such as file system activities (`read`, `write`, `file_create`, `file_unlink`, etc.). While these events are valuable for detailed analysis, the high frequency may lead to unavoidable losses.
 
 :::tip
 Event loss was always possible since kunai `v0.1.0` this event is just here to bubble up event loss information into your favorite log storage.

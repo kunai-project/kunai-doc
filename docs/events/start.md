@@ -8,7 +8,7 @@ This event is generated when **Kunai** starts and contains both **system**-relat
 
 :::tip
 * `.data.system.uptime` is expressed in seconds and corresponds to the first field in `/proc/uptime`.
-* `.config.sha256` is the **hash** of the **configuration structure** serialized in YAML. If a configuration file is used, this hash may differ from the file's hash if the file contains comments or has removed fields.
+* `.data.kunai.config.sha256` is the **hash** of the **configuration structure** serialized in YAML. If a configuration file is used, this hash may differ from the file's hash if the file contains comments or has removed fields.
 :::
 
 ## Example JSON

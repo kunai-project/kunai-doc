@@ -74,7 +74,8 @@ output:
   # rotate_interval: 15m
   # Note: if rotate_size is also specified, the first criteria met will trigger rotation.
 
-  # Optional: specify the maximum output file size (in bytes).
+  # Optional: specify the maximum total size of the logs (current and
+  # rotated files), as a human readable size (e.g. 1GB).
   max_size: null
   # Example: when the total size of logs reaches 1GB we start to
   # delete old files

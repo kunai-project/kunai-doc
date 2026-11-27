@@ -43,9 +43,10 @@ Arguments:
 
 Options:
   -c, --config <FILE>                Specify a configuration file to use. Command line options supersede the ones specified in the configuration file
+      --all                          Prints all events
       --bench                        Benchmark scanning engine
-  -r, --rule-file <FILE>             Detection/filtering rule file. Supersedes configuration file
-  -i, --ioc-file <FILE>              File containing IoCs (json line)
+  -r, --rules <FILE|DIR>             Detection/filtering rule file or directory. Directories are scanned for files with extensions: .kun, .kunai, .gen, .gene. Supersedes configuration file
+  -i, --iocs <FILE|DIR>              File or directory containing IoC definitions (json line format). Directories are scanned for files with extension: .ioc. Supersedes configuration file
   -s, --min-severity <MIN_SEVERITY>  Minimal severity required to show detection
   -h, --help                         Print help
 ```

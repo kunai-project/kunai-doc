@@ -34,8 +34,10 @@ Every **Kunai** event will see some of its fields systematically checked against
 In order to configure IoCs to be matched with **Kunai** one simply has to create a file with **one JSON document per line** following that format
 
 ```json
-{"uuid": "ioc_uuid", "source":"Some IoC source", "value":"ioc_value"}
+{"uuid": "ioc_uuid", "source":"Some IoC source", "value":"ioc_value", "severity": 5}
 ```
+
+All fields are required. `severity` is an integer from 0 to 10.
 
 Having such a minimal format makes the **IoC** creation trivial from almost any source while keeping context.
 

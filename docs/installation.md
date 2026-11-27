@@ -32,7 +32,7 @@ Usage: kunai install [OPTIONS]
 
 Options:
       --harden                     Install in harden mode. First verify that /sys/kernel/security/lsm contains bpf
-      --install-dir <INSTALL_DIR>  Set a custom installation directory [default: /usr/bin/]
+      --install-dir <INSTALL_DIR>  Set a custom installation directory [default: /usr/bin]
       --log-file <LOG_FILE>        Log file where kunai logs will be written [default: /var/log/kunai/events.log]
       --config <CONFIG>            Where to write the configuration file. Any intermediate directory will be created if needed [default: /etc/kunai/config.yaml]
       --systemd                    Make a systemd unit installation
