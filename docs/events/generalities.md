@@ -56,10 +56,20 @@ In the Linux kernel, there is no notion of **process** or **thread**, everything
       // task group/process (i.e. all threads). You can search by
       // this value in order to see the whole activity of a process
       "guuid": "cd5415c4-7750-0000-7c85-4ef53e3c1e00",
-      // Effective uid of the task
-      "uid": 1000,
-      // Effective gid of the task
-      "gid": 1000,
+      // Credentials of the task
+      "creds": {
+        // Effective identity, ids and names come from the host's
+        // user and group tables (names are "?" if they can't be loaded)
+        "effective": {
+          "uid": 1000,
+          "user": "user",
+          "gid": 1000,
+          "group": "user"
+          // "namespace": { "uid": 0, "user": "root", "gid": 0, "group": "root" }
+          // Identity seen inside the task's user namespace (e.g. a container).
+          // Absent when equal to the host identity or unknown.
+        }
+      },
       // Information about Linux namespaces
       "namespaces": {
         // mnt namespace id
@@ -78,8 +88,14 @@ In the Linux kernel, there is no notion of **process** or **thread**, everything
       "pid": 1981500,
       "tgid": 1981500,
       "guuid": "a679f5c3-7750-0000-7c85-4ef53c3c1e00",
-      "uid": 1000,
-      "gid": 1000,
+      "creds": {
+        "effective": {
+          "uid": 1000,
+          "user": "user",
+          "gid": 1000,
+          "group": "user"
+        }
+      },
       "namespaces": {
         "mnt": 4026531841
       },
