@@ -19,7 +19,7 @@ The code responsible for generating this event is one of the most complex, so so
 ## Example JSON
 
 :::warning
-The format of this event changed after `v0.6`. The `response` field is now an array instead of a semicolon-separated string, and a new `query_type` field has been added. Users may need to update their filtering and detection rules to accommodate the new format.
+The format of this event changed in `v0.7.0`: the `response` field is now an array instead of a semicolon-separated string, a new `query_type` field has been added, DNS names are lowercased and escaped label by label, and the strings of a TXT record are joined with `;`. Users may need to update their filtering and detection rules to accommodate the new format.
 :::
 
 Below is a sample JSON payload for a `dns_query`:
