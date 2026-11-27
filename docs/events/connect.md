@@ -88,7 +88,8 @@ The `connect` event is crucial for:
 
 #### `.data.dst`
 
-- Destination information including hostname (if available), IP address, port, and whether it's a public IP.
+- Destination information including hostname, IP address, port, and whether it's a public IP.
+- `hostname` is always present: it is the lowercase name from DNS answers received by the same process since its last `execve`, or `?` when the IP was not resolved this way.
 
 #### `.data.community_id`
 
