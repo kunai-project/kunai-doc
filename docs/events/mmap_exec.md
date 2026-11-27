@@ -100,4 +100,4 @@ The `mmap_exec` event is crucial for:
 
 #### `.data.mapped.error`
 
-- Any error associated with the memory mapping operation.
+- Error raised by Kunai while opening, reading or hashing the mapped file from the task's mount namespace (e.g. file too large, unknown namespace), `null` otherwise. It is not an error of the `mmap` call itself.
