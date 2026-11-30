@@ -39,11 +39,12 @@ host_uuid: c030b40d-0eab-417b-b33a-22d952357984
 # NB: increasing this limit also increases the memory used by Kunai.
 max_buffered_events: 1024
 
-# Settings that define the maximum number of events per second (per CPU)
-# allowed before a task is throttled.  If this limit is exceeded, an error
-# event is generated and a message is printed to stderr.  When throttling
-# occurs, only file system events will be dropped.  This mechanism prevents
-# the loss of critical events during file system bursts.
+# Maximum number of file system events per second (per CPU) for all tasks.
+# A single task is throttled earlier, at 2/3 of this limit. When a limit is
+# reached, an error event is generated and file system events are dropped
+# (other events are kept). This prevents the loss of critical events during
+# file system bursts. Set to null to disable throttling.
+# Default: 2 x max_buffered_events.
 max_eps_fs: 2048
 
 # Optional: specify the number of worker threads to use for multi-threading.
