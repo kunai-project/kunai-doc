@@ -12,7 +12,8 @@ This page provides comprehensive documentation of Kunai's rule syntax, including
 Kunai rules use **YAML** format for configuration. YAML provides a human-readable data serialization format that's well-suited for defining complex rule structures with nested conditions and metadata.
 
 ```yaml
-# Required: Rule identifier (alphanumeric + underscores)
+# Required: Rule identifier. Use only letters, digits, ".", "_" and "-"
+# if other rules reference it with rule(...)
 name: rule_name
 
 # Optional: Rule type (default: detection)

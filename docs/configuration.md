@@ -53,6 +53,7 @@ max_eps_fs: 2048
 workers: null
 
 # Optional: specify the minimum length of data to trigger a send_data event.
+# Set to 0 to get all send_data events. Default (null): 256 bytes.
 send_data_min_len: null
 
 # Whether to run Kunai in hardened mode.
