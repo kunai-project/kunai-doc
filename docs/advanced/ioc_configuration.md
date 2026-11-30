@@ -11,7 +11,7 @@ sidebar_position: 1
 * When you **do not need** to match **IoCs** against **regex** (otherwise use [detection rules](./rule_configuration))
 
 :::caution
-When **Kunai** is configured to match against **IoCs**, **ONLY** the events matching one or more **IoCs** will be shown.
+When **Kunai** is configured to match against **IoCs**, **ONLY** the events matching one or more **IoCs** will be shown, with the matching **IoCs** listed in their `detection` section.
 :::
 
 :::tip More context
