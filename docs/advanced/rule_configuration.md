@@ -123,7 +123,8 @@ If you have made the experiment, you may have noted that when the rule matches t
         }
       },
       "namespaces": {
-        "mnt": 4026531841
+        "mnt": 4026531841,
+        "user": 4026531837
       },
       "flags": "0x400000"
     },
@@ -141,7 +142,8 @@ If you have made the experiment, you may have noted that when the rule matches t
         }
       },
       "namespaces": {
-        "mnt": 4026531841
+        "mnt": 4026531841,
+        "user": 4026531837
       },
       "flags": "0x400000"
     },
