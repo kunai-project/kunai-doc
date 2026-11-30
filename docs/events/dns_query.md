@@ -110,7 +110,7 @@ The `query_type` field indicates the type of DNS record being queried (e.g., A, 
 
 #### `.data.query`
 
-- The domain name being queried.
+- The domain name being queried, lowercased (ASCII letters only). Each label is escaped: invalid UTF-8 bytes are written as `\xNN`, a `.` inside a label as `\x2e` and a `\` right before `xNN` is doubled. The same applies to the names found in `.data.response`.
 
 #### `.data.query_type`
 
