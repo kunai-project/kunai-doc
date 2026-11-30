@@ -53,4 +53,4 @@ Options:
   -h, --help                         Print help
 ```
 
-A typical usage of the replay command would be: `./kunai replay -i iocs.json -r rules.ioc /path/to/kunai/logs.jsonl`
+A typical usage of the replay command would be: `./kunai replay -i iocs.ioc -r rules.kun /path/to/kunai/logs.jsonl`
