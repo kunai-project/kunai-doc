@@ -337,7 +337,7 @@ condition: $fast_check and $expensive_check
 # ❌ Avoid: Expensive match first
 matches:
   $complex_regex: .data.command_line ~= '.*[a-zA-Z0-9]{50,}.*'
-  $simple_check: .info.task.uid == 0
+  $simple_check: .info.task.creds.effective.uid == 0
 condition: $complex_regex and $simple_check
 ```
 
