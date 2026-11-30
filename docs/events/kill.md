@@ -34,7 +34,8 @@ This event is generated when `kill` signal is sent to a foreign process. You can
           }
         },
         "namespaces": {
-          "mnt": 4026532328
+          "mnt": 4026532328,
+          "user": 4026531837
         },
         "flags": "0x400140"
       }

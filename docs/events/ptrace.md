@@ -34,7 +34,8 @@ Event generated when a [`ptrace`](https://www.man7.org/linux/man-pages/man2/ptra
           }
         },
         "namespaces": {
-          "mnt": 4026531841
+          "mnt": 4026531841,
+          "user": 4026531837
         },
         "flags": "0x400000"
       }
