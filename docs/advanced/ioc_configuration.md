@@ -95,7 +95,10 @@ Letting **Kunai** (configured with this file) run  **does not output any event**
       "port": 55686
     },
     "query": "why.kunai.rocks",
-    "response": "kunai-project.github.io",
+    "query_type": "A",
+    "response": [
+      "kunai-project.github.io"
+    ],
     "dns_server": {
       "ip": "10.7.0.251",
       "port": 53,

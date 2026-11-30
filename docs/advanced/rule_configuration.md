@@ -419,7 +419,7 @@ match-on:
   events:
     kunai: ["mprotect_exec"]
 matches:
-  $top: rule(detect.suspicious.mprotect)
+  $top: rule(suspicious.mprotect)
   $jit: .data.exe.path ~= '/usr/lib/(firefox|chromium|thunderbird)'
 condition: $top and $jit
 ```

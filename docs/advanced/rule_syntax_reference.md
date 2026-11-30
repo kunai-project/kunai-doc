@@ -51,7 +51,7 @@ matches:
 # Optional: Logical condition combining matches (default: true)
 condition: LOGICAL_EXPRESSION
 
-# Optional: Severity score (1-10, 10 = most severe)
+# Optional: Severity score (0-10, default 0, 10 = most severe, higher values are capped to 10)
 severity: 5
 
 # Optional: Actions to take on matching events
@@ -233,7 +233,7 @@ severity: 10
 - ✅ Adds `.detection` section to matching events
 - ✅ Can use `decision: include|exclude`
 - ✅ Supports all actions including `kill`
-- ✅ Supports severity scoring (1-10)
+- ✅ Supports severity scoring (0-10)
 
 ## Rule Composition
 
