@@ -70,7 +70,17 @@ Letting **Kunai** (configured with this file) run  **does not output any event**
 ```json
 {
   "data": {
-    "ancestors": "/usr/lib/systemd/systemd|/usr/bin/login|/usr/bin/zsh|/usr/bin/bash|/usr/bin/xinit|/usr/bin/i3|/usr/bin/bash|/usr/bin/urxvt|/usr/bin/zsh",
+    "ancestors": [
+      "/usr/lib/systemd/systemd",
+      "/usr/bin/login",
+      "/usr/bin/zsh",
+      "/usr/bin/bash",
+      "/usr/bin/xinit",
+      "/usr/bin/i3",
+      "/usr/bin/bash",
+      "/usr/bin/urxvt",
+      "/usr/bin/zsh"
+    ],
     "command_line": "curl https://why.kunai.rocks",
     "exe": {
       "path": "/usr/bin/curl"
